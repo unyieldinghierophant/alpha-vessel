@@ -381,6 +381,39 @@
     }
     @media (prefers-reduced-motion: reduce) { .bubbles { display: none } .par img { transform: scale(1.05) } }
 
+    /* Popup v2: split card */
+    .pop-split { width: min(880px, 100%); padding: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--frost); border: 0; color: var(--night) }
+    .pop-art { position: relative; min-height: 460px; background: var(--night) }
+    .pop-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40% }
+    .pop-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 22, .15) 0%, rgba(8, 14, 22, .25) 45%, rgba(8, 14, 22, .85) 100%) }
+    .pop-art-txt { position: absolute; left: 28px; right: 28px; bottom: 28px; z-index: 1; color: var(--frost) }
+    .pop-big { display: block; font: 500 clamp(4rem, 9vw, 6.5rem)/.85 var(--font); letter-spacing: -0.05em }
+    .pop-mid { display: block; margin-top: 10px; font: 500 1.35rem/1.15 var(--font); letter-spacing: -0.02em; max-width: 12ch }
+    .pop-side { position: relative; padding: 44px 36px 32px; display: flex; flex-direction: column; justify-content: center }
+    .pop-brand { font-weight: 500; font-size: .95rem; margin-bottom: 22px; color: var(--night) }
+    .pop-brand span { font-weight: 400; color: #5b6976 }
+    .pop-split h2 { font: 500 1.75rem/1.1 var(--font); letter-spacing: -0.03em; margin-bottom: 4px }
+    .pop-split .pop-body { color: #4a5966 }
+    .pop-split input { border-color: rgba(12, 22, 34, .18); background: #fff; color: var(--night) }
+    .pop-split input::placeholder { color: #8b96a0 }
+    .pop-split .pop-cta { background: var(--night); color: var(--frost) }
+    .pop-split .pop-cta:hover { background: #18293b }
+    .pop-split .pop-msg { color: #a3262e }
+    .pop-no { background: none; border: 0; color: #5b6976; font: 400 .9rem var(--font); cursor: pointer; padding: 6px; text-decoration: underline; text-underline-offset: 3px; justify-self: center }
+    .pop-split .pop-x { background: rgba(12, 22, 34, .08); color: var(--night) }
+    .pop-split .pop-x:hover { background: rgba(12, 22, 34, .16) }
+    @media (max-width: 720px) {
+      .pop { align-items: end; padding: 10px }
+      .pop-split { grid-template-columns: 1fr; max-height: calc(100svh - 20px); overflow: auto }
+      .pop-art { min-height: 170px }
+      .pop-big { font-size: 3.4rem } .pop-mid { font-size: 1.05rem; max-width: none }
+      .pop-art-txt { bottom: 18px; left: 20px }
+      .pop-side { padding: 24px 20px 20px }
+      .pop-split h2 { font-size: 1.4rem }
+      .pop-brand { margin-bottom: 12px }
+      .pop-split .pop-x { background: rgba(241, 244, 246, .85) }
+    }
+
   </style>
 </head>
 
@@ -731,22 +764,30 @@
 
   <!-- EMAIL POPUP -->
   <div class="pop" id="pop" hidden>
-    <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+    <div class="pop-card pop-split" role="dialog" aria-modal="true" aria-labelledby="pop-title">
       <button class="pop-x" type="button" aria-label="Cerrar">&times;</button>
-      <form id="pop-form" novalidate>
-        <h2 class="h-3" id="pop-title">¿Todavía lo estás pensando?</h2>
-        <p class="pop-body">Déjanos tu correo y te escribimos con precio, medidas y fechas de entrega para estas fiestas. Nada más.</p>
-        <label class="sr" for="pop-name">Nombre</label>
-        <input id="pop-name" name="name" type="text" autocomplete="given-name" placeholder="Tu nombre">
-        <label class="sr" for="pop-email">Correo</label>
-        <input id="pop-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
-        <p class="pop-msg" id="pop-msg" role="status"></p>
-        <button class="pill" type="submit">Enviarme la información</button>
-      </form>
-      <div class="pop-done" hidden>
-        <h2 class="h-3">Listo, te escribimos pronto.</h2>
-        <p class="pop-body">Si tienes prisa, también puedes escribirnos por WhatsApp.</p>
-        <a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola!%20Me%20interesa%20saber%20m%C3%A1s%20sobre%20las%20tinas%20de%20hielo%20Alpha%20Vessel%20%F0%9F%A7%8A" target="_blank" rel="noopener" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.313-3.06.807.822-3.002-.344-.447A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" /> </svg>Abrir WhatsApp</a>
+      <div class="pop-art">
+        <img src="assets/images/v2/inside.webp" alt="" loading="lazy">
+        <div class="pop-art-txt"><span class="pop-big">3°C</span><span class="pop-mid">Guía gratis de agua fría</span></div>
+      </div>
+      <div class="pop-side">
+        <p class="pop-brand">Alpha Vessel <span>by INSAE Wellness</span></p>
+        <form id="pop-form" novalidate>
+          <h2 id="pop-title">Aprende a usar el frío a tu favor.</h2>
+          <p class="pop-body">Te mandamos por correo una guía práctica: a qué temperatura empezar, cuántos minutos, cada cuánto y quién no debería hacerlo. También novedades de Alpha Vessel.</p>
+          <label class="sr" for="pop-name">Nombre</label>
+          <input id="pop-name" name="name" type="text" autocomplete="given-name" placeholder="Tu nombre">
+          <label class="sr" for="pop-email">Correo</label>
+          <input id="pop-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+          <p class="pop-msg" id="pop-msg" role="status"></p>
+          <button class="pill pop-cta" type="submit">Quiero la guía</button>
+          <button class="pop-no" type="button">No, gracias</button>
+        </form>
+        <div class="pop-done" hidden>
+          <h2>Listo. Revisa tu correo.</h2>
+          <p class="pop-body">Te mandamos la guía en los próximos días. Si quieres cotizar ya, escríbenos por WhatsApp.</p>
+          <a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola!%20Me%20interesa%20saber%20m%C3%A1s%20sobre%20las%20tinas%20de%20hielo%20Alpha%20Vessel%20%F0%9F%A7%8A" target="_blank" rel="noopener" class="pill pop-cta"><svg aria-hidden="true" viewBox="0 0 24 24"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.313-3.06.807.822-3.002-.344-.447A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" /> </svg>Abrir WhatsApp</a>
+        </div>
       </div>
     </div>
   </div>
@@ -853,6 +894,8 @@
       }
       function close() { pop.classList.remove('on'); setTimeout(function () { pop.hidden = true }, 250); mark(); if (lastFocus) lastFocus.focus() }
       pop.querySelector('.pop-x').addEventListener('click', close);
+      pop.querySelector('.pop-no').addEventListener('click', close);
+      pop.querySelector('.pop-no').addEventListener('click', close);
       pop.addEventListener('click', function (e) { if (e.target === pop) close() });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close() });
       setTimeout(open, 25000);
@@ -863,10 +906,10 @@
         var email = form.email.value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Escribe un correo válido, por ejemplo nombre@gmail.com.'; form.email.focus(); return }
         if (ENDPOINT.indexOf('http') !== 0) { msg.textContent = 'El formulario todavía no está conectado. Escríbenos por WhatsApp.'; return }
-        var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Enviando…'; msg.textContent = '';
+        var btn = form.querySelector('.pop-cta'); btn.disabled = true; btn.textContent = 'Enviando…'; msg.textContent = '';
         fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email: email, name: form.name.value.trim(), page: location.href }) })
           .then(function () { form.hidden = true; pop.querySelector('.pop-done').hidden = false; mark() })
-          .catch(function () { btn.disabled = false; btn.textContent = 'Enviarme la información'; msg.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.' });
+          .catch(function () { btn.disabled = false; btn.textContent = 'Quiero la guía'; msg.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.' });
       });
     })();
 
