@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Nunito:wght@900&display=swap"
     rel="stylesheet">
   <style>
     /* ====== ALPHA VESSEL v2 ======
@@ -328,6 +328,31 @@
       .hero { padding-top: 120px }
       .nav-logo .by { font-size: .72rem }
     }
+
+    /* ---------- Splash: ice to break ---------- */
+    #splash .slab { position: absolute; inset: -26px -34px; z-index: 3; pointer-events: auto; cursor: pointer;
+      background: linear-gradient(160deg, rgba(225, 240, 252, .30) 0%, rgba(170, 205, 232, .16) 45%, rgba(120, 165, 200, .22) 100%);
+      -webkit-backdrop-filter: blur(5px) saturate(120%); backdrop-filter: blur(5px) saturate(120%);
+      clip-path: polygon(3% 8%, 22% 0%, 48% 4%, 71% 0%, 97% 6%, 100% 38%, 96% 71%, 99% 94%, 74% 100%, 46% 96%, 21% 100%, 1% 93%, 4% 62%, 0% 33%) }
+    #splash .slab::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 14%), linear-gradient(90deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 6%, rgba(255, 255, 255, 0) 94%, rgba(255, 255, 255, .2)) }
+    #splash .slab::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0) 0 38px, rgba(255, 255, 255, .07) 38px 40px) }
+    #splash .slab:hover { background: linear-gradient(160deg, rgba(235, 246, 255, .36) 0%, rgba(180, 212, 238, .2) 45%, rgba(130, 172, 206, .26) 100%) }
+
+    #splash .ice-field { position: fixed; inset: 0; z-index: 3; pointer-events: none }
+    #splash .berg { position: absolute; pointer-events: auto; cursor: pointer; width: var(--s); aspect-ratio: 1 / .8;
+      background: linear-gradient(155deg, rgba(242, 249, 255, .82) 0%, rgba(190, 222, 244, .5) 38%, rgba(120, 166, 202, .42) 100%);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      animation: bob var(--d) ease-in-out infinite alternate; opacity: 0; animation-delay: var(--dl) }
+    #splash .berg::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 22%) }
+    #splash .berg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(180deg, rgba(10, 20, 32, 0), rgba(10, 20, 32, .35)) }
+    #splash .berg.p1 { clip-path: polygon(18% 30%, 40% 4%, 58% 18%, 80% 10%, 98% 52%, 86% 96%, 12% 100%, 0% 66%) }
+    #splash .berg.p2 { clip-path: polygon(8% 44%, 30% 12%, 52% 0%, 70% 26%, 96% 34%, 100% 88%, 38% 100%, 0% 86%) }
+    #splash .berg.p3 { clip-path: polygon(0% 60%, 22% 24%, 46% 30%, 64% 2%, 90% 40%, 100% 80%, 70% 100%, 10% 96%) }
+    @keyframes bob { 0% { opacity: .9; transform: translate(0, 0) rotate(var(--r)) } 100% { opacity: .9; transform: translate(var(--dx), -10px) rotate(calc(var(--r) * -1)) } }
+    #splash .shard { position: fixed; z-index: 6; pointer-events: none; will-change: transform, opacity }
+    #splash .crack-flash { position: fixed; z-index: 6; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(235, 246, 255, .55), rgba(235, 246, 255, 0) 70%) }
+    @media (max-width: 720px) { #splash .berg { width: calc(var(--s) * .62) } #splash .slab { inset: -18px -16px } }
+    @media (prefers-reduced-motion: reduce) { #splash .berg { animation: none; opacity: .9 } }
 
     /* ====== SPLASH OVERLAY ====== */
     #splash {
@@ -686,11 +711,20 @@
             <span class="ice-edge" aria-hidden="true">DIVE IN</span>
           </div>
           <div class="ice-reflection" aria-hidden="true"></div>
+          <div class="slab" id="slab" role="button" aria-label="Romper el hielo y entrar"></div>
         </div>
-        <div class="intro-sub">Toca para entrar</div>
+        <div class="intro-sub">Rompe el hielo para entrar</div>
       </div>
     </div>
 
+        <div class="ice-field" id="iceField" aria-hidden="true">
+      <div class="berg p1" style="--s:150px;left:9%;top:16%;--d:6s;--dl:.8s;--r:-4deg;--dx:14px"></div>
+      <div class="berg p2" style="--s:110px;right:11%;top:20%;--d:7s;--dl:1.1s;--r:5deg;--dx:-12px"></div>
+      <div class="berg p3" style="--s:130px;left:14%;bottom:14%;--d:8s;--dl:1.4s;--r:3deg;--dx:10px"></div>
+      <div class="berg p1" style="--s:170px;right:8%;bottom:12%;--d:6.5s;--dl:1s;--r:-3deg;--dx:-16px"></div>
+      <div class="berg p2" style="--s:70px;left:44%;top:12%;--d:5.5s;--dl:1.6s;--r:6deg;--dx:8px"></div>
+      <div class="berg p3" style="--s:80px;left:40%;bottom:9%;--d:7.5s;--dl:1.8s;--r:-5deg;--dx:-8px"></div>
+    </div>
     <div class="transition-cover" id="transitionCover"></div>
   </div>
 
@@ -728,6 +762,7 @@
       for (var i = 0; i < 3; i++)setTimeout(ambient, i * 600);
 
       function handleClick(e) {
+        if (e && e.target && e.target.closest && e.target.closest(".berg, .slab, .shard")) return;
         if (clicked) return; clicked = true;
 
         var am = document.getElementById('ambientMusic');
@@ -760,6 +795,7 @@
           }, 800);
         }, 1200);
       }
+      window.avEnter = handleClick;
       document.addEventListener('click', handleClick);
       document.addEventListener('touchstart', handleClick, { passive: true });
 
@@ -802,6 +838,56 @@
 
   </script>
   <!-- ====== END SPLASH ====== -->
+  <script>
+    (function () {
+      var splash = document.getElementById('splash'); if (!splash) return;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function shatter(el) {
+        var r = el.getBoundingClientRect(), bg = getComputedStyle(el).backgroundImage;
+        el.style.visibility = 'hidden';
+        var flash = document.createElement('div'); flash.className = 'crack-flash';
+        var fs = Math.max(r.width, r.height) * 1.4;
+        flash.style.cssText = 'left:' + (r.left + r.width / 2 - fs / 2) + 'px;top:' + (r.top + r.height / 2 - fs / 2) + 'px;width:' + fs + 'px;height:' + fs + 'px';
+        splash.appendChild(flash);
+        flash.animate([{ opacity: 1, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' }).onfinish = function () { flash.remove() };
+        var n = r.width > 300 ? 14 : 8, cx = 40 + Math.random() * 20, cy = 40 + Math.random() * 20, pts = [];
+        for (var i = 0; i < n; i++) {
+          var t = (i + Math.random() * .7) / n * 4, side = Math.floor(t), f = (t - side) * 100;
+          pts.push(side === 0 ? [f, 0] : side === 1 ? [100, f] : side === 2 ? [100 - f, 100] : [0, 100 - f]);
+        }
+        for (var j = 0; j < n; j++) {
+          var a = pts[j], b = pts[(j + 1) % n], s = document.createElement('div');
+          s.className = 'shard';
+          s.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;background-image:' + bg + ';clip-path:polygon(' + cx + '% ' + cy + '%,' + a[0] + '% ' + a[1] + '%,' + b[0] + '% ' + b[1] + '%)';
+          splash.appendChild(s);
+          var mx = (a[0] + b[0] + cx) / 3 - 50, my = (a[1] + b[1] + cy) / 3 - 50, len = Math.sqrt(mx * mx + my * my) || 1;
+          var dist = (r.width > 300 ? 140 : 70) + Math.random() * 90;
+          var dx = mx / len * dist, dy = my / len * dist;
+          var frames = still ? [{ opacity: 1 }, { opacity: 0 }] : [
+            { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+            { transform: 'translate(' + dx * .7 + 'px,' + dy * .7 + 'px) rotate(' + (Math.random() * 40 - 20) + 'deg)', opacity: .9, offset: .45 },
+            { transform: 'translate(' + dx + 'px,' + (dy + 120) + 'px) rotate(' + (Math.random() * 120 - 60) + 'deg)', opacity: 0 }];
+          (function (sh) { sh.animate(frames, { duration: 900 + Math.random() * 300, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'forwards' }).onfinish = function () { sh.remove() } })(s);
+        }
+      }
+      function stop(e) { e.stopPropagation() }
+      document.querySelectorAll('#splash .berg').forEach(function (b) {
+        b.addEventListener('touchstart', stop, { passive: true });
+        b.addEventListener('click', function (e) { e.stopPropagation(); shatter(b) });
+      });
+      var slab = document.getElementById('slab'), done = false;
+      if (slab) {
+        slab.addEventListener('touchstart', stop, { passive: true });
+        slab.addEventListener('click', function (e) {
+          e.stopPropagation(); if (done) return; done = true;
+          var x = e.clientX, y = e.clientY;
+          shatter(slab);
+          setTimeout(function () { if (window.avEnter) window.avEnter({ clientX: x, clientY: y }) }, 900);
+        });
+      }
+    })();
+  </script>
+
 
   <audio id="ambientMusic" preload="none" loop><source src="assets/audio/ambient-loop.webm" type="audio/webm"><source src="assets/audio/ambient-loop.mp3" type="audio/mpeg"></audio>
 
@@ -1082,7 +1168,7 @@
 
     /* Email popup -> Google Sheets (Apps Script web app) */
     (function () {
-      var ENDPOINT = '';
+      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxL-EIz8GR8lA4PCVXvBmJWbJpUOKFTejHF0Bm6UTQPMAxXvScDqzYr7z7jAN3fbQzSqQ/exec';
       var pop = document.getElementById('pop'), form = document.getElementById('pop-form'), msg = document.getElementById('pop-msg');
       var lastFocus, shown = false;
       function seen() { try { return localStorage.getItem('av_pop') === '1' } catch (e) { return false } }
