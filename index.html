@@ -272,6 +272,63 @@
       .nav .pill { width: 44px; padding: 0 }
     }
 
+    /* ---------- Holiday ---------- */
+    :root { --berry: #9E1F27; --bar-h: 38px }
+    .holiday-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 51; height: var(--bar-h); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; background: var(--berry); color: #FBEFEF; font-size: .84rem; text-align: center }
+    .holiday-bar a { text-decoration: underline; text-underline-offset: 3px; font-weight: 500 }
+    .holiday-bar .ribbon { width: 14px; height: 14px; flex: none; background: radial-gradient(circle at 50% 50%, #FBEFEF 0 2px, transparent 2.5px), conic-gradient(from 45deg, #FBEFEF 0 25%, transparent 0 50%, #FBEFEF 0 75%, transparent 0); border-radius: 3px; opacity: .9 }
+    .nav { top: var(--bar-h) }
+    .nav-logo { display: inline-flex; align-items: baseline; gap: 8px }
+    .nav-logo .by { font-size: .78rem; color: var(--hoop); letter-spacing: 0; white-space: nowrap }
+    .hero { padding-top: clamp(140px, 17vh, 180px) }
+    .snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none }
+
+    .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 980px; margin: 44px auto 0; text-align: left }
+    .steps li { counter-increment: s; padding: 22px 20px; border-radius: var(--r-chip); border: 1px solid var(--line); background: rgba(241, 244, 246, .03) }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--frost); color: var(--night); font-weight: 500; font-size: .9rem; margin-bottom: 14px }
+    .steps b { display: block; font-weight: 500; font-size: 1.05rem }
+    .steps span { display: block; color: var(--hoop); font-size: .9rem; margin-top: 4px }
+
+    .gift { background: radial-gradient(90% 70% at 85% 30%, rgba(158, 31, 39, .28) 0%, rgba(158, 31, 39, 0) 60%), linear-gradient(180deg, var(--night) 0%, var(--slat) 100%) }
+    .gift-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center }
+    .gift-media { aspect-ratio: 5 / 4 }
+    .gift-media::before, .gift-media::after { content: ""; position: absolute; z-index: 1; background: var(--berry); box-shadow: 0 0 0 1px rgba(0, 0, 0, .15) }
+    .gift-media::before { top: 0; bottom: 0; left: 62%; width: 18px }
+    .gift-media::after { left: 0; right: 0; top: 38%; height: 18px }
+    .bow { position: absolute; z-index: 2; left: calc(62% + 9px); top: calc(38% + 9px); width: 96px; height: 56px; transform: translate(-50%, -50%) }
+    .bow::before, .bow::after { content: ""; position: absolute; top: 0; width: 50px; height: 56px; border: 11px solid var(--berry); box-shadow: 0 4px 10px rgba(0,0,0,.35); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40% }
+    .bow::before { left: -4px; transform: rotate(-28deg) }
+    .bow::after { right: -4px; transform: rotate(28deg) }
+
+    /* ---------- Popup ---------- */
+    .pop { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 16px; background: rgba(4, 8, 12, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease }
+    .pop.on { opacity: 1 }
+    .pop[hidden] { display: none }
+    .pop-card { position: relative; width: min(440px, 100%); border-radius: 26px; overflow: hidden; padding: 40px 28px 28px; background: radial-gradient(100% 60% at 50% 0%, rgba(158, 31, 39, .35), rgba(158, 31, 39, 0) 70%), linear-gradient(180deg, var(--night-2), var(--slat)); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .5); transform: translateY(12px); transition: transform .25s ease }
+    .pop.on .pop-card { transform: none }
+    .pop-snow-unused { position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(circle, #fff 0 1.2px, transparent 1.6px), radial-gradient(circle, #fff 0 .8px, transparent 1.2px); background-size: 46px 46px, 29px 29px; background-position: 0 0, 13px 17px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%); mask-image: linear-gradient(180deg, #000, transparent 55%) }
+    .pop-card form, .pop-done { position: relative; display: grid; gap: 12px }
+    .pop-card [hidden] { display: none !important }
+    .pop-body { color: var(--hoop); font-size: .95rem; margin-bottom: 6px }
+    .pop input { width: 100%; height: 50px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(241, 244, 246, .25); background: rgba(241, 244, 246, .06); color: var(--frost); font: 400 1rem var(--font) }
+    .pop input::placeholder { color: var(--hoop-dim) }
+    .pop input:focus { outline: 2px solid var(--glacier); outline-offset: 1px }
+    .pop .pill { width: 100%; border: 0; cursor: pointer; margin-top: 4px }
+    .pop .pill:disabled { opacity: .6; cursor: default }
+    .pop-msg { font-size: .85rem; color: #F2B8BC; min-height: 0 }
+    .pop-msg:empty { display: none }
+    .pop-x { position: absolute; top: 12px; right: 14px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(241, 244, 246, .08); color: var(--frost); font-size: 1.4rem; line-height: 1; cursor: pointer }
+    .pop-x:hover { background: rgba(241, 244, 246, .16) }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+
+    @media (max-width: 960px) { .gift-grid { grid-template-columns: 1fr } .steps { grid-template-columns: 1fr } }
+    @media (max-width: 720px) {
+      :root { --bar-h: 44px }
+      .holiday-bar { font-size: .76rem; line-height: 1.3 }
+      .hero { padding-top: 120px }
+      .nav-logo .by { font-size: .72rem }
+    }
+
     /* ====== SPLASH OVERLAY ====== */
     #splash {
       position: fixed;
@@ -748,8 +805,16 @@
 
   <audio id="ambientMusic" preload="none" loop><source src="assets/audio/ambient-loop.webm" type="audio/webm"><source src="assets/audio/ambient-loop.mp3" type="audio/mpeg"></audio>
 
+  <div class="holiday-bar" role="note">
+    <span class="ribbon" aria-hidden="true"></span>
+    <p>Felices fiestas. ¿La quieres para Navidad? <a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola%2C%20me%20interesa%20un%20Alpha%20Vessel.%20%C2%BFQu%C3%A9%20fechas%20de%20entrega%20tienen%20en%20diciembre%3F" target="_blank" rel="noopener">Pregunta por fechas de entrega en diciembre</a></p>
+  </div>
+
   <nav class="nav" id="nav" aria-label="Principal">
-    <a href="#top" class="nav-logo"><img src="assets/images/inline/img-36f2a45f09.webp" alt="Alpha Vessel" width="100" height="18"></a>
+    <a href="#top" class="nav-logo" aria-label="Alpha Vessel by INSAE Wellness">
+      <img src="assets/images/inline/img-36f2a45f09.webp" alt="Alpha Vessel" width="100" height="18">
+      <span class="by">by INSAE Wellness</span>
+    </a>
   </nav>
 
   <main id="top">
@@ -760,10 +825,11 @@
         <source media="(max-width: 720px)" srcset="assets/images/v2/hero-tall.webp">
         <img src="assets/images/v2/hero-wide.webp" alt="Mujer recostada dentro de un Alpha Vessel en un patio de madera, con el enfriador al lado" fetchpriority="high">
       </picture>
+      <canvas class="snow" id="snow" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero-title">
-          <h1 id="hero-title"><span class="h-giant">3°C</span><span class="h-1">Sin una sola bolsa de hielo.</span></h1>
-          <p class="body">Tina de inmersión en frío con enfriador integrado. Llenas una vez y el agua se mantiene fría y limpia, en tu casa o en tu negocio.</p>
+          <h1 id="hero-title"><span class="h-giant">3°C</span><span class="h-1">Sin hielos.</span></h1>
+          <p class="body">La tina de agua fría que siempre está lista. Sin ir por bolsas de hielo, sin llenar ni vaciar. Te metes tres minutos y sigues con tu día.</p>
           <div class="pill-row">
             <a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola!%20Me%20interesa%20saber%20m%C3%A1s%20sobre%20las%20tinas%20de%20hielo%20Alpha%20Vessel%20%F0%9F%A7%8A" target="_blank" rel="noopener" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.313-3.06.807.822-3.002-.344-.447A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" /> </svg>Cotizar por WhatsApp</a>
             <a href="#como-funciona" class="pill pill-ghost">Ver cómo funciona</a>
@@ -780,11 +846,11 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
+    <!-- PROBLEM + HOW IT WORKS -->
     <section class="panel" id="como-funciona" aria-labelledby="how-title">
       <div class="wrap">
-        <h2 class="h-1 center" id="how-title" style="text-align:center;max-width:16ch"><span class="lead-in">Así funciona</span>Se enfría sola. Se limpia sola.</h2>
-        <p class="body center" style="text-align:center;margin-top:18px">Conectas el enfriador a un contacto normal, eliges la temperatura y listo. No hay que comprar hielo, vaciar la tina ni esperar a que enfríe.</p>
+        <h2 class="h-1 center" id="how-title" style="text-align:center;max-width:17ch">El agua fría funciona. Lo que cansa es el hielo.</h2>
+        <p class="body center" style="text-align:center;margin-top:18px">Ir por bolsas, llenar la tina, esperar a que enfríe y luego tirar el agua. Por eso casi todos dejan el hábito a las pocas semanas. Alpha Vessel amanece fría y limpia todos los días: solo te metes.</p>
 
         <div class="how">
           <div class="product">
@@ -801,19 +867,19 @@
           <div class="feat-grid">
             <div class="chip">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5V4a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 15.5v-5"/></svg>
-              <b>De 3°C en adelante</b><span>Eliges la temperatura en el panel digital y el enfriador la mantiene.</span>
+              <b>Eliges la temperatura</b><span>De 3°C en adelante, en el panel digital. El enfriador la sostiene día y noche.</span>
             </div>
             <div class="chip">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7.2 6 10.5A6 6 0 0 1 6 13.5C6 10.2 9 7 12 3Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
-              <b>Filtración integrada</b><span>Limpia y desinfecta el agua para uso diario, incluso compartido.</span>
+              <b>No cambias el agua cada vez</b><span>La filtración y desinfección la mantienen limpia para uso diario.</span>
             </div>
             <div class="chip">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="7"/><path d="M4 9h16M4 15h16"/></svg>
-              <b>Acero inoxidable</b><span>Interior que no se mancha ni absorbe olores. Exterior de madera oscura.</span>
+              <b>Se ve como mueble</b><span>Madera oscura y aros de acero por fuera. Acero inoxidable por dentro.</span>
             </div>
             <div class="chip">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0V8ZM12 16v5"/></svg>
-              <b>Corriente de 110V</b><span>Se conecta a un contacto estándar. Sin instalación especial.</span>
+              <b>Un contacto normal</b><span>Funciona con 110V. No necesitas electricista ni obra.</span>
             </div>
           </div>
         </div>
@@ -824,8 +890,8 @@
     <section class="panel" aria-labelledby="ev-title">
       <div class="wrap evidence">
         <div>
-          <h2 class="h-2" id="ev-title"><span class="lead-in">Por qué el frío</span>Lo que mide la investigación.</h2>
-          <p class="body" style="margin-top:16px">El agua fría provoca una respuesta del sistema nervioso que se nota en minutos: más alerta, más enfoque y menos dolor muscular después de entrenar.</p>
+          <h2 class="h-2" id="ev-title">Tres minutos que se notan el resto del día.</h2>
+          <p class="body" style="margin-top:16px">Quien lo hace seguido lo describe casi igual: sales más despierto, de mejor humor y con menos dolor después de entrenar. La investigación mide lo que pasa por dentro.</p>
           <div class="ev-stats">
             <div class="ev-stat"><div class="ev-num">+530%</div><div><b>Noradrenalina en sangre</b><span>Inmersión de 1 hora a 14°C. Šrámek et al., Eur J Appl Physiol, 2000.</span></div></div>
             <div class="ev-stat"><div class="ev-num">+250%</div><div><b>Dopamina en sangre</b><span>Mismo estudio. Asociada a ánimo y motivación.</span></div></div>
@@ -834,7 +900,7 @@
         </div>
         <div class="media media-tall">
           <img src="assets/images/v2/back.webp" alt="Mujer en bata caminando hacia el Alpha Vessel" loading="lazy" style="object-position:42% 50%">
-          <div class="chip" style="right:14px;top:14px"><b>2 a 4 sesiones</b><span>por semana es el rango que más se estudia</span></div>
+          <div class="chip" style="right:14px;top:14px"><b>Las primeras semanas cuestan</b><span>Después se vuelve como lavarte los dientes</span></div>
           <div class="chip" style="left:14px;bottom:14px"><b>Menos dolor muscular</b><span>después de entrenar</span></div>
         </div>
       </div>
@@ -850,9 +916,9 @@
             <div class="use-body">
               <h3 class="h-3">En casa</h3>
               <ul>
-                <li>Recuperación después de entrenar sin salir de casa</li>
-                <li>Lista a cualquier hora, sin preparar nada</li>
-                <li>Se ve bien en un patio, una terraza o un gimnasio en casa</li>
+                <li>Sales de la cama, te metes y en cinco minutos ya estás listo</li>
+                <li>Después de correr o entrenar, sin manejar a ningún lado</li>
+                <li>La puede usar toda la familia</li>
               </ul>
               <a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola!%20Me%20interesa%20saber%20m%C3%A1s%20sobre%20las%20tinas%20de%20hielo%20Alpha%20Vessel%20%F0%9F%A7%8A" target="_blank" rel="noopener" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.313-3.06.807.822-3.002-.344-.447A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" /> </svg>Cotizar para casa</a>
             </div>
@@ -862,9 +928,9 @@
             <div class="use-body">
               <h3 class="h-3">En tu gimnasio, spa, estudio u hotel</h3>
               <ul>
-                <li>Un servicio nuevo que puedes cobrar por sesión</li>
+                <li>Un servicio que puedes cobrar por sesión desde el primer día</li>
                 <li>Filtración de grado comercial para uso compartido diario</li>
-                <li>Una razón más para que tus clientes regresen</li>
+                <li>Sin comprar hielo para cada cliente</li>
               </ul>
               <div class="roi"><b>≈ $25,000 MXN al mes</b><span>Estimado con 3 sesiones diarias a $350 MXN.</span></div>
               <a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola!%20Me%20interesa%20saber%20m%C3%A1s%20sobre%20las%20tinas%20de%20hielo%20Alpha%20Vessel%20%F0%9F%A7%8A" target="_blank" rel="noopener" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.313-3.06.807.822-3.002-.344-.447A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" /> </svg>Cotizar para negocio</a>
@@ -887,11 +953,15 @@
       </div>
     </section>
 
-    <!-- DELIVERY -->
+    <!-- HOW TO GET IT -->
     <section class="panel" id="entrega" aria-labelledby="del-title" style="text-align:center">
       <div class="wrap">
-        <h2 class="h-1" id="del-title" style="max-width:16ch;margin:0 auto">Entrega gratis en Guadalajara y CDMX.</h2>
-        <p class="body center" style="margin-top:18px">Coordinamos fecha y hora contigo. Llega lista para conectar: llenas, eliges temperatura y en unas horas está fría.</p>
+        <h2 class="h-1" id="del-title" style="max-width:16ch;margin:0 auto">Así llega a tu casa.</h2>
+        <ol class="steps">
+          <li><b>Nos escribes por WhatsApp</b><span>Te preguntamos por tu espacio y para qué la quieres.</span></li>
+          <li><b>Recibes cotización y fecha</b><span>Entrega gratis en Guadalajara y CDMX. Envíos al resto del país.</span></li>
+          <li><b>La conectas y la llenas</b><span>Eliges la temperatura y en unas horas está fría.</span></li>
+        </ol>
         <div class="spec-bar">
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5V4a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0Z"/></svg><b>3°C</b><span>Temperatura mínima</span></div>
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0V8ZM12 16v5"/></svg><b>110V</b><span>Contacto estándar</span></div>
@@ -907,14 +977,28 @@
       <div class="wrap">
         <h2 class="h-1" id="faq-title" style="text-align:center">Preguntas frecuentes</h2>
         <div class="faq">
-          <details><summary>¿En qué se diferencia de una tina con hielo?</summary><p>Una tina con hielo necesita bolsas en cada sesión, no mantiene la temperatura y no filtra el agua. Alpha Vessel tiene un enfriador con control digital, interior de acero inoxidable y filtración integrada.</p></details>
+          <details><summary>¿En qué se diferencia de una tina con hielo?</summary><p>Con hielo compras bolsas cada vez, el agua se calienta en minutos y hay que tirarla. Alpha Vessel tiene un enfriador que sostiene la temperatura y filtración que mantiene el agua limpia por semanas.</p></details>
           <details><summary>¿Qué tan fría puede estar el agua?</summary><p>Hasta 3°C. La mayoría de los estudios usan entre 5 y 15°C, así que puedes empezar más templado e ir bajando.</p></details>
+          <details><summary>¿Cuánto tiempo hay que meterse?</summary><p>Muchas personas empiezan con uno o dos minutos y suben a tres o cinco. No hace falta más para sentir el efecto.</p></details>
           <details><summary>¿Cuánto mantenimiento necesita?</summary><p>Muy poco. La filtración y desinfección integradas mantienen el agua limpia sin que tengas que hacer algo a diario.</p></details>
           <details><summary>¿Sirve para un negocio?</summary><p>Sí. La filtración es de grado comercial para uso compartido diario, y puedes ofrecer sesiones como un servicio adicional.</p></details>
           <details><summary>¿Quién no debería usarla?</summary><p>Si tienes una condición cardiaca, presión alta u otra condición médica, consulta a tu médico antes de usar inmersión en frío.</p></details>
-          <details><summary>¿Cómo es la entrega?</summary><p>Gratis en la zona metropolitana de Guadalajara y en CDMX. Enviamos a las principales ciudades de México. Se conecta a 110V y no requiere instalación especial.</p></details>
-          <details><summary>¿Cómo compro una?</summary><p>Escríbenos por WhatsApp. Te llamamos para entender tu espacio, te enviamos la cotización y apartamos tu unidad.</p></details>
+          <details><summary>¿Cómo compro una?</summary><p>Escríbenos por WhatsApp. Te preguntamos por tu espacio, te mandamos la cotización y apartamos tu unidad.</p></details>
         </div>
+      </div>
+    </section>
+
+    <!-- HOLIDAY GIFT -->
+    <section class="panel gift" aria-labelledby="gift-title">
+      <div class="wrap gift-grid">
+        <div>
+          <h2 class="h-2" id="gift-title">Un regalo que se usa todos los días.</h2>
+          <p class="body" style="margin-top:16px">Para quien entrena, para quien ya tiene todo, o para ti. Si la quieres antes de Navidad, escríbenos y te decimos qué fechas de entrega hay en tu ciudad.</p>
+          <div class="pill-row" style="justify-content:flex-start;margin-top:26px">
+            <a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola%2C%20me%20interesa%20un%20Alpha%20Vessel.%20%C2%BFQu%C3%A9%20fechas%20de%20entrega%20tienen%20en%20diciembre%3F" target="_blank" rel="noopener" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.313-3.06.807.822-3.002-.344-.447A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" /> </svg>Preguntar por entrega en diciembre</a>
+          </div>
+        </div>
+        <div class="media gift-media"><img src="assets/images/v2/rim.webp" alt="Borde de acero de la tina con agua helada" loading="lazy"><span class="bow" aria-hidden="true"></span></div>
       </div>
     </section>
 
@@ -944,12 +1028,92 @@
     <p class="foot-line">Alpha Vessel by INSAE Wellness. Guadalajara, Jalisco, México. 2026</p>
   </footer>
 
+  <!-- EMAIL POPUP -->
+  <div class="pop" id="pop" hidden>
+    <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+      <button class="pop-x" type="button" aria-label="Cerrar">&times;</button>
+      <form id="pop-form" novalidate>
+        <h2 class="h-3" id="pop-title">¿Todavía lo estás pensando?</h2>
+        <p class="pop-body">Déjanos tu correo y te escribimos con precio, medidas y fechas de entrega para estas fiestas. Nada más.</p>
+        <label class="sr" for="pop-name">Nombre</label>
+        <input id="pop-name" name="name" type="text" autocomplete="given-name" placeholder="Tu nombre">
+        <label class="sr" for="pop-email">Correo</label>
+        <input id="pop-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <p class="pop-msg" id="pop-msg" role="status"></p>
+        <button class="pill" type="submit">Enviarme la información</button>
+      </form>
+      <div class="pop-done" hidden>
+        <h2 class="h-3">Listo, te escribimos pronto.</h2>
+        <p class="pop-body">Si tienes prisa, también puedes escribirnos por WhatsApp.</p>
+        <a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola!%20Me%20interesa%20saber%20m%C3%A1s%20sobre%20las%20tinas%20de%20hielo%20Alpha%20Vessel%20%F0%9F%A7%8A" target="_blank" rel="noopener" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.313-3.06.807.822-3.002-.344-.447A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" /> </svg>Abrir WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       var nav = document.getElementById('nav');
       function onScroll() { nav.classList.toggle('scrolled', window.pageYOffset > 40) }
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     })();
+
+    /* Snow: hero only, off for reduced motion */
+    (function () {
+      var c = document.getElementById('snow');
+      if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ctx = c.getContext('2d'), flakes = [], w, h, dpr = Math.min(window.devicePixelRatio || 1, 2), running = true;
+      function size() { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0) }
+      size(); window.addEventListener('resize', size);
+      var n = w < 720 ? 45 : 90;
+      for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + 0.6, s: Math.random() * 0.5 + 0.25, d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.35 });
+      new IntersectionObserver(function (e) { running = e[0].isIntersecting; if (running) requestAnimationFrame(tick) }).observe(c);
+      function tick() {
+        if (!running) return;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i]; f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.3;
+          if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(241,244,246,' + f.o + ')'; ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* Email popup -> Google Sheets (Apps Script web app) */
+    (function () {
+      var ENDPOINT = '';
+      var pop = document.getElementById('pop'), form = document.getElementById('pop-form'), msg = document.getElementById('pop-msg');
+      var lastFocus, shown = false;
+      function seen() { try { return localStorage.getItem('av_pop') === '1' } catch (e) { return false } }
+      function mark() { try { localStorage.setItem('av_pop', '1') } catch (e) {} }
+      function open() {
+        if (shown || seen()) return;
+        var splash = document.getElementById('splash');
+        if (splash && getComputedStyle(splash).display !== 'none' && !splash.classList.contains('hidden') && splash.offsetParent !== null && getComputedStyle(splash).opacity !== '0') { setTimeout(open, 3000); return }
+        shown = true; lastFocus = document.activeElement; pop.hidden = false;
+        requestAnimationFrame(function () { pop.classList.add('on') });
+        document.getElementById('pop-email').focus();
+      }
+      function close() { pop.classList.remove('on'); setTimeout(function () { pop.hidden = true }, 250); mark(); if (lastFocus) lastFocus.focus() }
+      pop.querySelector('.pop-x').addEventListener('click', close);
+      pop.addEventListener('click', function (e) { if (e.target === pop) close() });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close() });
+      setTimeout(open, 25000);
+      window.addEventListener('scroll', function onS() { var p = window.pageYOffset / (document.body.scrollHeight - window.innerHeight); if (p > 0.45) { window.removeEventListener('scroll', onS); open() } }, { passive: true });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = form.email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Escribe un correo válido, por ejemplo nombre@gmail.com.'; form.email.focus(); return }
+        if (ENDPOINT.indexOf('http') !== 0) { msg.textContent = 'El formulario todavía no está conectado. Escríbenos por WhatsApp.'; return }
+        var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Enviando…'; msg.textContent = '';
+        fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email: email, name: form.name.value.trim(), page: location.href }) })
+          .then(function () { form.hidden = true; pop.querySelector('.pop-done').hidden = false; mark() })
+          .catch(function () { btn.disabled = false; btn.textContent = 'Enviarme la información'; msg.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.' });
+      });
+    })();
+
     document.addEventListener('DOMContentLoaded', function () {
       var am = document.getElementById('ambientMusic');
       if (am && sessionStorage.getItem('spaMusicPlay') === '1') {
