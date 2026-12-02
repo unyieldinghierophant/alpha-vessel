@@ -1088,7 +1088,7 @@
       function seen() { try { return localStorage.getItem('av_pop') === '1' } catch (e) { return false } }
       function mark() { try { localStorage.setItem('av_pop', '1') } catch (e) {} }
       function open() {
-        if (shown || seen()) return;
+        if (shown || seen() || ENDPOINT.indexOf('http') !== 0) return;
         var splash = document.getElementById('splash');
         if (splash && getComputedStyle(splash).display !== 'none' && !splash.classList.contains('hidden') && splash.offsetParent !== null && getComputedStyle(splash).opacity !== '0') { setTimeout(open, 3000); return }
         shown = true; lastFocus = document.activeElement; pop.hidden = false;
