@@ -329,6 +329,58 @@
       .nav-logo .by { font-size: .72rem }
     }
 
+    /* ====== v3: continuous descent ====== */
+    body { background: linear-gradient(180deg, #1b3a52 0%, #12293d 12%, #0c1d2d 35%, #08131e 60%, #040a11 85%, #020509 100%) }
+    main { padding: 0; gap: 0 }
+    .panel { border-radius: 0; background: transparent; padding-left: clamp(20px, 6vw, 96px); padding-right: clamp(20px, 6vw, 96px) }
+    .panel::after { display: none }
+    .hero { min-height: 100svh; border-radius: 0 }
+    .hero::before { background: linear-gradient(180deg, rgba(8, 14, 22, .8) 0%, rgba(8, 14, 22, .3) 38%, rgba(8, 14, 22, .1) 60%, #132a3e 100%) }
+    .gift { background: radial-gradient(60% 70% at 80% 40%, rgba(158, 31, 39, .25) 0%, rgba(158, 31, 39, 0) 60%) }
+    .final .media { margin-left: calc(-1 * clamp(20px, 6vw, 96px)); margin-right: calc(-1 * clamp(20px, 6vw, 96px)) }
+    .final .media::before { background: linear-gradient(180deg, #030810 0%, rgba(3, 8, 16, 0) 45%) }
+
+    /* Apple-style continuous corners where supported */
+    @supports (corner-shape: squircle) {
+      .chip, .media, .product, .use, .steps li, .roi, .spec-bar, .pop-card, .video-band video { corner-shape: squircle }
+      :root { --r-media: 34px; --r-chip: 26px }
+      .use .media { corner-shape: round }
+    }
+
+    /* Parallax media */
+    .par { overflow: hidden }
+    .par img { will-change: transform; transform: translate3d(0, 0, 0) scale(1.14) }
+
+    /* Video band */
+    .video-band { padding-top: 0 }
+    .video-wrap { position: relative; max-width: 1120px; margin: 0 auto }
+    .video-band video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-media); background: #0b1520 }
+    .video-cap { margin-top: 18px; display: flex; justify-content: space-between; gap: 20px; align-items: baseline; flex-wrap: wrap }
+    .video-cap p { color: var(--hoop) }
+
+    /* Thermometer */
+    .thermo { position: fixed; right: 22px; top: 50%; z-index: 40; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; opacity: 0; transition: opacity .5s ease }
+    .thermo.on { opacity: 1 }
+    .thermo-read { font: 500 1rem/1 var(--font); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--frost); min-width: 3.2em; text-align: center; text-shadow: 0 1px 10px rgba(0, 0, 0, .6) }
+    .thermo-tube { position: relative; width: 10px; height: 200px; border-radius: 999px; background: rgba(241, 244, 246, .12); box-shadow: inset 0 0 0 1px rgba(241, 244, 246, .25); overflow: hidden }
+    .thermo-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; transform-origin: bottom; background: linear-gradient(0deg, #cfe9f8 0%, #8fb3cc 60%, #e08a6a 100%); border-radius: 999px; will-change: transform }
+    .thermo-bulb { width: 22px; height: 22px; margin-top: -16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f1f8fc, #8fb3cc 70%); box-shadow: 0 0 0 1px rgba(241, 244, 246, .3), 0 0 18px rgba(143, 179, 204, .5) }
+    .thermo-lbl { font: 400 .68rem/1.2 var(--font); color: var(--hoop-dim); text-align: center; max-width: 6em }
+
+    /* Bubbles */
+    .bubbles { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden }
+    .bubble { position: absolute; border-radius: 50%; border: 1px solid rgba(220, 238, 250, .28); background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 45%); will-change: transform }
+    main, footer { position: relative; z-index: 2 }
+
+    @media (max-width: 720px) {
+      .thermo { right: 10px; top: auto; bottom: 18px; transform: none; gap: 6px }
+      .thermo-tube { height: 110px; width: 8px }
+      .thermo-bulb { width: 16px; height: 16px; margin-top: -12px }
+      .thermo-read { font-size: .85rem }
+      .thermo-lbl { display: none }
+    }
+    @media (prefers-reduced-motion: reduce) { .bubbles { display: none } .par img { transform: scale(1.05) } }
+
   </style>
 </head>
 
@@ -450,6 +502,14 @@
     </a>
   </nav>
 
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="thermo" id="thermo" aria-hidden="true">
+    <div class="thermo-read" id="thermoRead">24°C</div>
+    <div class="thermo-tube"><div class="thermo-fill" id="thermoFill"></div></div>
+    <div class="thermo-bulb"></div>
+    <div class="thermo-lbl">Mientras bajas, se enfría</div>
+  </div>
+
   <main id="top">
 
     <!-- HERO -->
@@ -476,6 +536,14 @@
           <div class="chip"><b>Agua limpia</b><span>Filtración y desinfección integradas</span></div>
           <div class="chip"><b>Entrega gratis</b><span>Guadalajara y CDMX</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="panel video-band" aria-label="Alpha Vessel en uso">
+      <div class="video-wrap">
+        <video id="avVideo" muted loop playsinline preload="none" poster="assets/images/v2/hero-wide.webp" aria-label="Alpha Vessel: tina, enfriador y control de temperatura"></video>
+        <div class="video-cap"><h2 class="h-3">Llénala, conéctala, elige la temperatura.</h2><p>Así se ve un Alpha Vessel funcionando.</p></div>
       </div>
     </section>
 
@@ -531,7 +599,7 @@
             <div class="ev-stat"><div class="ev-num">55</div><div><b>Ensayos clínicos comparados</b><span>Meta-análisis sobre recuperación con agua fría. Wang et al., Frontiers in Physiology, 2025.</span></div></div>
           </div>
         </div>
-        <div class="media media-tall">
+        <div class="media media-tall par">
           <img src="assets/images/v2/back.webp" alt="Mujer en bata caminando hacia el Alpha Vessel" loading="lazy" style="object-position:42% 50%">
           <div class="chip" style="right:14px;top:14px"><b>Las primeras semanas cuestan</b><span>Después se vuelve como lavarte los dientes</span></div>
           <div class="chip" style="left:14px;bottom:14px"><b>Menos dolor muscular</b><span>después de entrenar</span></div>
@@ -545,7 +613,7 @@
         <h2 class="h-1" id="uses-title" style="text-align:center;max-width:18ch;margin:0 auto">Para tu casa o para tu negocio.</h2>
         <div class="uses">
           <article class="use" id="para-casa">
-            <div class="media"><img src="assets/images/v2/robe.webp" alt="Mujer en bata junto al Alpha Vessel en su patio" loading="lazy"></div>
+            <div class="media par"><img src="assets/images/v2/robe.webp" alt="Mujer en bata junto al Alpha Vessel en su patio" loading="lazy"></div>
             <div class="use-body">
               <h3 class="h-3">En casa</h3>
               <ul>
@@ -557,7 +625,7 @@
             </div>
           </article>
           <article class="use" id="para-hoteles">
-            <div class="media"><img src="assets/images/v2/scene.webp" alt="Alpha Vessel con enfriador en un espacio de recuperación" loading="lazy"></div>
+            <div class="media par"><img src="assets/images/v2/scene.webp" alt="Alpha Vessel con enfriador en un espacio de recuperación" loading="lazy"></div>
             <div class="use-body">
               <h3 class="h-3">En tu gimnasio, spa, estudio u hotel</h3>
               <ul>
@@ -578,10 +646,10 @@
       <div class="wrap">
         <h2 class="h-1" id="det-title" style="text-align:center;max-width:16ch;margin:0 auto">Hecha para usarse todos los días.</h2>
         <div class="detail-grid">
-          <figure class="media"><img src="assets/images/v2/feet.webp" alt="Pies entrando al agua fría de la tina" loading="lazy" style="object-position:30% 50%"><figcaption class="chip"><b>Entra directo</b><span>Sin esperar a que enfríe</span></figcaption></figure>
-          <figure class="media"><img src="assets/images/v2/rim.webp" alt="Borde de acero inoxidable de la tina con agua" loading="lazy"><figcaption class="chip"><b>Interior de acero</b><span>Inoxidable, fácil de limpiar</span></figcaption></figure>
-          <figure class="media"><img src="assets/images/v2/chiller.webp" alt="Enfriador blanco con panel digital junto a la tina" loading="lazy" style="object-position:78% 50%"><figcaption class="chip"><b>Enfriador digital</b><span>Hasta 3°C, siempre listo</span></figcaption></figure>
-          <figure class="media"><img src="assets/images/v2/edge.webp" alt="Mujer sentada en el borde de la tina de madera oscura" loading="lazy" style="object-position:28% 50%"><figcaption class="chip"><b>Madera y acero</b><span>Exterior oscuro con aros metálicos</span></figcaption></figure>
+          <figure class="media par"><img src="assets/images/v2/feet.webp" alt="Pies entrando al agua fría de la tina" loading="lazy" style="object-position:30% 50%"><figcaption class="chip"><b>Entra directo</b><span>Sin esperar a que enfríe</span></figcaption></figure>
+          <figure class="media par"><img src="assets/images/v2/rim.webp" alt="Borde de acero inoxidable de la tina con agua" loading="lazy"><figcaption class="chip"><b>Interior de acero</b><span>Inoxidable, fácil de limpiar</span></figcaption></figure>
+          <figure class="media par"><img src="assets/images/v2/chiller.webp" alt="Enfriador blanco con panel digital junto a la tina" loading="lazy" style="object-position:78% 50%"><figcaption class="chip"><b>Enfriador digital</b><span>Hasta 3°C, siempre listo</span></figcaption></figure>
+          <figure class="media par"><img src="assets/images/v2/edge.webp" alt="Mujer sentada en el borde de la tina de madera oscura" loading="lazy" style="object-position:28% 50%"><figcaption class="chip"><b>Madera y acero</b><span>Exterior oscuro con aros metálicos</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -631,7 +699,7 @@
             <a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola%2C%20me%20interesa%20un%20Alpha%20Vessel.%20%C2%BFQu%C3%A9%20fechas%20de%20entrega%20tienen%20en%20diciembre%3F" target="_blank" rel="noopener" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.313-3.06.807.822-3.002-.344-.447A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" /> </svg>Preguntar por entrega en diciembre</a>
           </div>
         </div>
-        <div class="media gift-media"><img src="assets/images/v2/rim.webp" alt="Borde de acero de la tina con agua helada" loading="lazy"><span class="bow" aria-hidden="true"></span></div>
+        <div class="media gift-media par"><img src="assets/images/v2/rim.webp" alt="Borde de acero de la tina con agua helada" loading="lazy"><span class="bow" aria-hidden="true"></span></div>
       </div>
     </section>
 
@@ -642,7 +710,7 @@
         <p class="body center" style="margin:18px auto 28px">Te respondemos por WhatsApp el mismo día.</p>
         <div class="pill-row"><a href="https://api.whatsapp.com/send?phone=5213318275344&text=Hola!%20Me%20interesa%20saber%20m%C3%A1s%20sobre%20las%20tinas%20de%20hielo%20Alpha%20Vessel%20%F0%9F%A7%8A" target="_blank" rel="noopener" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.313-3.06.807.822-3.002-.344-.447A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" /> </svg>Escribir por WhatsApp</a></div>
       </div>
-      <div class="media"><img src="assets/images/v2/inside.webp" alt="Mujer sentada dentro del Alpha Vessel" loading="lazy" style="object-position:50% 45%"></div>
+      <div class="media par"><img src="assets/images/v2/inside.webp" alt="Mujer sentada dentro del Alpha Vessel" loading="lazy" style="object-position:50% 45%"></div>
     </section>
 
   </main>
@@ -688,6 +756,61 @@
       var nav = document.getElementById('nav');
       function onScroll() { nav.classList.toggle('scrolled', window.pageYOffset > 40) }
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    })();
+
+    /* Descent: thermometer, parallax, bubbles (one rAF on scroll) */
+    (function () {
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var th = document.getElementById('thermo'), read = document.getElementById('thermoRead'), fill = document.getElementById('thermoFill');
+      var pars = [].slice.call(document.querySelectorAll('.par img'));
+      var wrap = document.getElementById('bubbles'), bubbles = [];
+      if (!still) for (var i = 0; i < (innerWidth < 720 ? 10 : 18); i++) {
+        var b = document.createElement('div'), sz = 4 + Math.random() * 14;
+        b.className = 'bubble'; b.style.width = b.style.height = sz + 'px'; b.style.left = (Math.random() * 100) + '%';
+        wrap.appendChild(b); bubbles.push({ el: b, y: Math.random(), sp: .15 + sz / 30, sw: Math.random() * 6.28 });
+      }
+      var ticking = false, lastT = -1;
+      function update() {
+        ticking = false;
+        var y = pageYOffset, max = document.documentElement.scrollHeight - innerHeight, k = max > 0 ? Math.min(1, y / max) : 0, vh = innerHeight;
+        var t = Math.round(24 - 21 * k);
+        if (t !== lastT) { read.textContent = t + '°C'; lastT = t }
+        fill.style.transform = 'scaleY(' + (1 - k * .86).toFixed(3) + ')';
+        th.classList.toggle('on', y > vh * .5);
+        if (!still) {
+          for (var i = 0; i < pars.length; i++) {
+            var r = pars[i].parentNode.getBoundingClientRect();
+            if (r.bottom < -100 || r.top > vh + 100) continue;
+            var off = ((r.top + r.height / 2) - vh / 2) / vh;
+            pars[i].style.transform = 'translate3d(0,' + (off * -9).toFixed(2) + '%,0) scale(1.14)';
+          }
+          for (var j = 0; j < bubbles.length; j++) {
+            var B = bubbles[j], py = ((B.y * vh * 1.4) - y * B.sp) % (vh * 1.4);
+            if (py < 0) py += vh * 1.4;
+            B.el.style.transform = 'translate3d(' + (Math.sin(y / 180 + B.sw) * 10).toFixed(1) + 'px,' + (py - vh * .2).toFixed(1) + 'px,0)';
+          }
+        }
+      }
+      addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true });
+      addEventListener('resize', update); update();
+    })();
+
+    /* Video: load when near, play only when visible */
+    (function () {
+      var v = document.getElementById('avVideo'); if (!v) return;
+      var loaded = false, small = innerWidth < 720;
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            if (!loaded) {
+              loaded = true;
+              ['webm', 'mp4'].forEach(function (ext) { var s = document.createElement('source'); s.src = 'assets/Video/alpha-vessel-bg' + (small ? '-mobile' : '') + '.' + ext; s.type = 'video/' + ext; v.appendChild(s) });
+              v.load();
+            }
+            var p = v.play(); if (p) p.catch(function () {});
+          } else v.pause();
+        });
+      }, { rootMargin: '200px 0px' }).observe(v);
     })();
 
     /* Snow: hero only, off for reduced motion */
